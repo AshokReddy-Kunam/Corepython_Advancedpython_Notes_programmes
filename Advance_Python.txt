@@ -1,0 +1,664 @@
+oops roadmap
+------------
+Class
+Object
+inheritance
+Abstraction
+encapulation
+polymoprasim
+
+what is class?
+--------------
+A class is a blueprint or template used in object-oriented programming (OOP) to create objects.
+It is used to bundle the set attributes(properties--data) and methods(behaviour).
+
+syntax: 
+--***--
+     class class_Name:
+          ^       ^ 
+          |       |
+        keyword class_name(we can written as like as function name(user defined name))
+
+what is Object?
+---------------
+An object is a real instance of a class and it is used in real time data and solve the problems.
+one class having multiple objects creation.
+
+syntax:
+--***-- 
+        class class_Name:
+        variable_Name1=class_Name() ---> Object_creation_1    }--->one class having
+        variable_Name2=class_Name() ---> Object_creation_2    }--->multiple objects(instance) for different data per one object.
+               ^
+               |
+      variables_initaliztion
+
+What are Attributes?
+--------------------
+-->;Attributes are variables that belong to a class or an object.
+T-->hey are used to store data (properties or characteristics) of an object.
+
+Types of Attributes in Python
+=============================
+1️. Instance Attributes
+**********************
+-->Belong to a specific object
+-->Defined inside __init__()
+-->Each object can have different values
+
+Example:
+class class_Name:
+    def __init__(self, attribute1, attribute2):
+        self.att1 = attribute1      # instance attribute
+        self.att2 = attribute2     # instance attribute
+
+s1 = class_Name("Ashok", 85)
+s2 = class_Name("Ravi", 90)
+print(s1.att1, s1.att2)
+print(s2.att1, s2.att2)
+
+-->name and marks are instance attributes
+
+2️. Class Attributes
+*******************
+-->Belong to the class
+-->Shared by all objects
+-->Defined outside __init__()
+
+Example:
+class class_Name:
+    sub_class_Name = "Kunam"   # class attribute
+
+    def __init__(self, attribute1):
+        self.att1 = attribute1
+
+s1 = class_Name("Ashok")
+s2 = class_Name("Ravi")
+print(s1.sub_class_Name)
+print(s2.sub_class_Name)
+
+-->college is a class attribute
+
+Constructor in Python
+---------------------
+A constructor is a special method in a class that is automatically called when an object is created.
+Its main purpose is to initialize (set up) the object’s data.
+-->In Python, a constructor is defined using the __init__() method.
+
+Types of Constructors in Python
+===============================
+1️. Default Constructor
+**********************
+-->No parameters except self
+Example:
+class class_Name:
+    def __init__(self):
+        print("Default constructor called")
+
+obj = class_Name()
+
+2️. Parameterized Constructor
+****************************
+-->Accepts parameters
+Example:
+class class_Name:
+    def __init__(self, attribute1, attribute2):
+        self.att1 = attribute1
+        self.att2 = attribute2
+
+What are Methods?
+-----------------
+-->Methods are functions defined inside a class that describe what an object can do.
+Simple words:
+-->Methods represent the behavior or actions of an object.
+
+Example in Python
+class class_Name:
+    def function1(self):
+        print("reading started")
+
+    def function2(self):
+        print("reading stopped")
+c = class_Name()
+c.function1()
+c.function2()
+
+-->function1() and function2() are methods
+
+Types of Methods in Python
+===========================
+1️. Instance Methods
+*******************
+-->Work with object data
+-->Use self
+-->Can access instance & class attributes
+
+class class_Name:
+    def __init__(self, attribute1, attribute2):
+        self.att1 = attribute1
+        self.att2 = attribute2
+
+    def class_method(self):
+        print(self.att1, self.att2)
+
+2️. Class Methods
+****************
+-->Work with class-level data
+-->Use @classmethod
+
+First parameter is cls
+
+class Student:
+    college = "IIT"
+    @classmethod
+    def show_college(cls):
+        print(cls.college)
+
+3️. Static Methods
+*****************
+-->Do not use object or class data
+-->Use @staticmethod
+-->Act like normal functions but placed inside class
+
+class Math:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+
+Real-time example on class and object:
+-------------************---------------
+Suppose we have a WaterBottle class.
+An empty water bottle represents the class, which is just a blueprint.
+When we fill the bottle with water, cool drink, or petrol, each filled bottle becomes an object (instance) of that class.
+The type of liquid (water, cool drink, petrol) represents the attributes (data) of the object, and the actions we can perform—such as fill(), pour(), drink(), or empty()—are the methods that define the object’s behavior.
+
+ 
+ what is inheritance?
+ --------------------
+ Inheritance is a concept in Object-Oriented Programming (OOP) where one class gets (inherits) the properties and methods of another class.
+ -->Inheritance allows a child class to use the features of a parent class.
+
+syntax:
+--***--
+ class class_Name1:          # Parent class
+    def method1(self):
+        print("Parent class")
+
+class class_Name2(class_Name1):     # Child class
+    def method2(self):
+        print("Child class")
+
+d = class_Name2()
+d.method1()   # Inherited method
+d.method2()    # Child's own method
+
+Real-Life Example inheritance:
+-------****************---------
+Parent → Vehicle
+Child → Car, Bike
+-->Car and Bike automatically get common features like speed, engine, etc.
+                                          ^
+   Types of inheritance                   |
+   ====================                   |
+   1. Single – One parent, one child  ----|
+   2. Multiple – Multiple parents
+   3. Multilevel – Parent → Child → Grandchild
+   4. Hierarchical – One parent, many children
+   5. Hybrid – Combination of types
+
+2.  Multiple Inheritance
+*************************
+-->Multiple inheritance means one child class inherits properties and methods from more than one parent class.
+
+Block diagram
+==============
+
+   Parent Class A              Parent Class B
+       |                             |
+       |                             |
+        -------- Child Class --------
+    
+syntax:
+--**--
+class class_Name1:                        #parent class1
+    def feature1(self):
+        print("Taking photos")
+
+class class_Name2:                        #parent class2
+    def feature2(self):
+        print("Making calls")
+
+class class_Name3(class_Name1,class_Name2):         #only one child class calls the above all parent classes
+    pass
+
+s = class_Name3()      
+s.feature1()
+s.feature2()
+
+Real-Life Example multiple inheritance:
+------------****************------------
+Think about a child:
+
+Father → gives surname, height-->feature1
+Mother → gives habits, behavior-->feature2
+-->The child gets features from both parents.
+
+So:
+Father = Parent class 1
+Mother = Parent class 2
+Child = Child class
+This is multiple inheritance.
+
+_______________________________________________
+Above example try with your own..............
+________________________________________________
+
+3. Multilevel Inheritance
+**************************
+-->Multilevel inheritance means a class is derived from another class, and then another class is derived from that child class.
+ 
+ Block diagram
+ ==============
+
+  Grandparent Class
+        |
+     Parent Class
+        |
+    Child Class
+
+In simple words:
+Parent → Child → Grandchild
+
+syntax:
+--***--
+syntax:
+--**--
+class class_Name1:                        #parent class1
+    def feature1(self):
+        print("Taking photos")
+
+class class_Name2(class_Name1):          #parent class2
+    def feature2(self):
+        print("Making calls")
+
+class class_Name3(class_Name2):         #only one child class calls the above all parent classes
+    pass
+
+s1 = class_Name3()  #inherits both  class_Name1,class_Name2 properties
+s2 = class_Name2()  #inherits only class_Name1 properties
+s1.feature1(), s1.feature2()
+s2.feature1()
+
+Real-Life Multilevel inheritance Example:
+-------------***************--------------
+
+Think about family generations:
+Grandfather → owns land
+Father → inherits land + earns money
+Son → inherits land + money + education
+
+So,
+Grandfather = Parent class
+Father = Child class
+Son = Grandchild class
+-->Each generation inherits from the previous one.
+
+________________________________________________
+Above example try with your own..............
+________________________________________________
+
+4. Hierarchical inheritance:
+****************************
+-->Hierarchical inheritance means one parent class is inherited by multiple child classes.
+
+Block Diagram:
+-----****-----    
+        
+        Parent
+       /      \
+   Child1    Child2
+
+syntax:
+--***--
+class class_Name1:
+    def feature1(self):
+        print("Vehicle started")
+
+class class_Name2(class_Name1):
+    def feature2(self):
+        print("Music playing")
+
+class class_Name3(class_Name1):
+    def feature3(self):
+        print("Bike wheelie")
+
+class class_Name4(class_Name1):
+    def feature4(self):
+        print("Carrying goods")
+
+obj1 = class_Name4()
+obj1.feature1()
+obj1.feature4()
+
+obj2 = class_Name2()
+obj2.feature1()
+obj2.feature4()
+-->class_Name2,3,4 can access the class_Name1 properties
+
+Real-Life Analogy
+----*******------
+Parent: Father
+Property: house, money
+Children: Son, Daughter
+Both inherit father’s property
+
+Son → business
+Daughter → job
+
+--> One parent → many children → Hierarchical inheritance
+
+Hybrid inheritance
+******************
+-->Hybrid inheritance is a combination of two or more types of inheritance (like single, multiple, multilevel, hierarchical) in one program.
+
+syntax:
+--***--
+class class_Name1:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def show_person(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+class class_Name2(class_Name1):   # Single inheritance
+    def __init__(self, name, age, emp_id, salary):
+        super().__init__(name, age)
+        self.emp_id = emp_id
+        self.salary = salary
+
+    def show_employee(self):
+        print("Employee ID:", self.emp_id)
+        print("Salary:", self.salary)
+
+
+class class_Name3(class_Name1):    # Hierarchical inheritance
+    def __init__(self, name, age, subject):
+        super().__init__(name, age)
+        self.subject = subject
+
+    def show_trainer(self):
+        print("Subject:", self.subject)
+
+
+class Manager(class_Name2, class_Name3):  # Multiple inheritance
+    def __init__(self, name, age, emp_id, salary, subject, team_size):
+        Employee.__init__(self, name, age, emp_id, salary)
+        Trainer.__init__(self, name, age, subject)
+        self.team_size = team_size
+
+    def show_manager(self):
+        self.show_person()
+        self.show_employee()
+        self.show_trainer()
+        print("Team Size:", self.team_size)
+
+m = Manager("Ashok", 24, 101, 80000, "Data Science", 10)  # object Object_creation
+m.show_manager()
+
+
+Real-Time Example: 
+-----******--------
+Company Employee System
+Imagine a company with different roles.
+Scenario:
+Person → basic details (name, age)
+Employee → salary, employee ID (inherits from Person)
+Trainer → teaches skills (inherits from Person)
+Manager → manages team (inherits from Employee and Trainer)
+
+Here:
+Single inheritance → Person → Employee
+Hierarchical inheritance → Person → Employee, Trainer
+Multiple inheritance → Manager → Employee, Trainer
+
+-->This combination is Hybrid Inheritance.
+
+What is Encapsulation?
+----------------------
+-->Encapsulation is the OOPS concept of wrapping data (attributes) and methods together into a single unit (class) and restricting direct access to data.
+Simple words:
+-->Encapsulation = Data hiding + Controlled access
+
+
+Real-Time Example: Bank Account
+---------************----------
+You cannot directly change your bank balance.
+You must use:
+
+deposit()
+
+withdraw()
+
+-->Balance is hidden
+-->Access is controlled through methods
+
+Encapsulation in Python (Example)
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance   # private attribute
+
+    def deposit(self, amount):
+        self.__balance += amount
+        print("Deposited:", amount)
+
+    def withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+            print("Withdrawn:", amount)
+        else:
+            print("Insufficient balance")
+
+    def get_balance(self):
+        return self.__balance
+
+Usage
+acc = BankAccount(5000)
+acc.deposit(2000)
+acc.withdraw(3000)
+print(acc.get_balance())
+
+
+-->Direct access like acc.__balance(not allowed)
+
+Access Modifiers in Python
+**************************
+Modifier	            Symbol	        Access Level
+********                ******          ************
+Public	                 name	         Anywhere
+Protected	             _name	         Within class & child class
+Private	                 __name	         Only within class
+
+Example:
+self.name        # public
+self._age        # protected
+self.__salary    # private
+
+Why Encapsulation is Important!
+-->Protects data from misuse
+-->Improves security
+-->Makes code maintainable
+-->Controls data modification
+
+What is Abstraction?
+********************
+-->Abstraction means showing only essential features of an object and hiding internal implementation details.
+Simple words:
+-->Abstraction = What to do, not how to do
+
+Real-Time Example: ATM Machine
+-----------*********-----------
+
+When you use an ATM:
+You know withdraw()
+You know check_balance()
+
+You don’t know:
+How money is verified
+How bank servers work
+
+-->User sees only required operations
+
+Abstraction in Python
+---------------------
+
+Python supports abstraction using:
+1️. Abstract Classes
+====================
+
+An abstract class is a class that cannot be instantiated (cannot create object) and is used as a blueprint for other classes.
+It may contain abstract methods (methods without body) and normal methods.
+
+2️. Abstract Methods
+===================
+
+simple Example Using Abstract Base Class (ABC)
+***********************************************
+from abc import ABC, abstractmethod  #library
+
+class Vehicle(ABC):
+
+    @abstractmethod
+    def start(self):
+        pass
+
+    @abstractmethod
+    def stop(self):
+        pass
+
+Child Class
+class Car(Vehicle):
+
+    def start(self):
+        print("Car starts with key")
+
+    def stop(self):
+        print("Car stops using brakes")
+
+Object Creation
+c = Car()
+c.start()
+c.stop()
+
+-->You cannot create an object of abstract class
+v = Vehicle()   # Error
+-->after creating abstractclass, Normal classes complisary calls the abstract methods or else shows the error in output
+
+Why Abstraction is Important!
+-->Hides complex logic
+-->Improves security
+--.Reduces code dependency
+-->Makes system easy to use
+
+-->Child class must implement all abstract methods
+
+
+Key Rules of Abstract Class
+Rule	                                   Description
+Object creation	                           Not allowed
+Abstract methods	                       Must be implemented in child class
+Normal methods	                           Allowed
+Multiple inheritance	                   Supported
+
+Abstract Class vs Normal Class
+Abstract Class	                           Normal Class
+Cannot create object	                   Can create object
+Has abstract methods	                   Has only concrete methods
+Used for abstraction	                   Used for implementation
+
+Abstract Class vs Interface 
+Abstract Class	                            Interface
+Has abstract + normal methods	            Only abstract methods
+Can have variables	                        Can have constants
+Python uses ABC	                            No strict interface keyword
+
+Encapsulation vs Abstract Method / Class
+Encapsulation	                           Abstract Method / Class
+Purpose	Protect data	                   Force method implementation
+Data hiding                            	   Logic hiding
+Yes - Access control	                   No
+Can have full implementation	           Abstract methods have no body
+Object creation	Allowed	                   Not allowed
+Used for Security & control	               Standard structure
+
+
+Polymorphism
+-------------
+-->Polymorphism means “many forms”.
+-->In Object-Oriented Programming, it allows the same method name to behave differently depending on the object that is calling it.
+Simple Definition
+-->Polymorphism allows the same function or method name to have different implementations.
+--<Polymorphism allows one method to perform different actions based on the object.
+
+Types of Polymorphism in Python
+===============================
+1. Method Overriding (Run-time Polymorphism)
+********************************************
+-->A child class redefines a method of the parent class.
+
+Example:
+class Animal:
+    def sound(self):
+        print("Animal makes sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+
+a = Dog()
+a.sound()
+b = Cat()
+b.sound()
+
+Output
+Dog barks
+Cat meows
+
+-->Same method name sound()
+-->Different behavior based on object
+
+2. Method Overloading (Compile-time Polymorphism – limited in Python)
+**********************************************************************
+--.Python does not support traditional overloading, but we achieve it using default arguments.
+
+Example
+class Math:
+    def add(self, a, b=0, c=0):
+        return a + b + c
+
+m = Math()
+print(m.add(5))
+print(m.add(5, 10))
+print(m.add(5, 10, 15))
+
+3. Operator Overloading
+=======================
+-->Same operator behaves differently for different data types.
+
+Example
+print(10 + 20)        # Addition
+print("Hi " + "Ashok")  # String concatenation
+
+4. Polymorphism with Functions
+===============================
+-->Same function works with different object types.
+
+print(len("Python"))
+print(len([1, 2, 3, 4]))
