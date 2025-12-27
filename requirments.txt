@@ -1,0 +1,2 @@
+python 3.10 --- This version is better for data science because we have access the tensorflow, keras, fastapi etc on future projects 
+python 3.14 ---- for learning freshers better to install.
